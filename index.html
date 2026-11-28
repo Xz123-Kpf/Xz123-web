@@ -120,7 +120,7 @@
       © 2026 孤风暗影 · 保留所有权利
       <br>
       <span class="footer-stats">
-        本站已运行：<span id="run-time">计算中...</span> | 访问次数：<span id="visit-count">0</span> 次
+        本站已运行：<span id="run-time">计算中...</span>
       </span>
     </div>
   </div>
@@ -170,26 +170,6 @@
       document.getElementById('run-time').innerText = `${days} 天`;
     }
     updateRuntime(); 
-
-    // ================= 3. 访问次数统计 =================
-    function updateVisitorCount() {
-      // 【修改这里】更换了存储的名字为 new_site_counts_v2，彻底抛弃旧的 100 次缓存！
-      // 默认初始值设为 0，第一次访问变成 1。
-      let visits = parseInt(localStorage.getItem('new_site_counts_v2')) || 0;
-      
-      const today = new Date().toDateString();
-      const lastVisitDate = localStorage.getItem('last_visit_date_v2');
-      
-      if (lastVisitDate !== today) {
-        visits += 1; 
-        localStorage.setItem('new_site_counts_v2', visits);
-        localStorage.setItem('last_visit_date_v2', today); 
-      }
-      
-      document.getElementById('visit-count').innerText = visits;
-    }
-    
-    updateVisitorCount();
   </script>
 </body>
 </html>
