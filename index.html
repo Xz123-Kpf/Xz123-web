@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孤风暗影的主页</title>
+  <link rel="icon" href="https://www.picmo.cn/uploads/20261128/536efad48b98d8340c86973257edbd48.jpg" type="image/jpeg">
+  <style>
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      display: flex; flex-direction: column; color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center; position: relative;
+    }
+    body::before {
+      content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+      background: url("https://cdn.dbimg.app/0EkfdNvN.jpg") center / cover no-repeat;
+    }
+
+    /* 头像 */
+    .avatar {
+      position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); z-index: 100;
+    }
+    body.sub-page .avatar {
+      top: 20px; left: 20px; transform: translateX(0); width: 50px; height: 50px;
+    }
+
+    /* 返回按钮 */
+    .back-btn {
+      position: fixed; top: 28px; right: 20px; padding: 6px 16px;
+      color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: bold;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 6px; transition: all 0.3s ease; opacity: 0; pointer-events: none; z-index: 100;
+    }
+    body.sub-page .back-btn { opacity: 1; pointer-events: auto; }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3); border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.7); text-shadow: 0 0 4px #fff;
+    }
+
+    /* 视图切换 */
+    .view { display: none; flex-direction: column; align-items: center; flex: 1; width: 100%; box-sizing: border-box; }
+    .view.active { display: flex; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    #mainView { padding-top: 150px; padding-bottom: 40px; }
+    #subView { padding-top: 100px; padding-bottom: 40px; overflow-y: auto; height: 100vh; }
+
+    /* 通用组件 */
+    .profile h1 { margin: 0; font-size: 1.2rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+    .profile p { margin: 0 0 10px 0; font-size: 0.85rem; opacity: 0.85; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+
+    .text-block {
+      margin-top: 8px; max-width: 600px; padding: 14px 16px;
+      font-size: 0.8rem; line-height: 1.7; color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+    .panel {
+      margin-top: 8px; width: min(86vw, 320px); padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px; font-size: 0.8rem; line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9); text-align: left; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      box-sizing: border-box;
+    }
+    .link-btn {
+      display: inline-block; padding: 6px 16px; margin: 8px 4px;
+      color: #fff; text-decoration: none; font-size: 0.8rem;
+      border: 1px solid rgba(102, 179, 255, 0.5); border-radius: 6px;
+      background: rgba(102, 179, 255, 0.1); transition: all 0.3s ease; cursor: pointer;
+    }
+    .link-btn:hover {
+      background: rgba(102, 179, 255, 0.3); border-color: #66b3ff;
+      box-shadow: 0 0 12px rgba(102, 179, 255, 0.6); text-shadow: 0 0 4px #fff;
+    }
+
+    /* 底部签名 */
+    .footer-sign {
+      width: 100%; margin-top: auto; padding-top: 30px; padding-bottom: 20px;
+      font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      line-height: 1.8;
+    }
+    .footer-stats { font-size: 0.75rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  <img id="avatar" class="avatar" src="https://cdn.dbimg.app/Hsubo4wu.jpg" alt="头像" />
+  <a class="back-btn" onclick="switchView('main')">⬅ 返回</a>
+
+  <!-- 主页面 -->
+  <div id="mainView" class="view active">
+    <div class="profile">
+      <h1>孤风暗影</h1>
+      <p>光明的前面尽是黑暗</p>
+    </div>
+
+    <div class="text-block">
+      隶属于高一3班快速反应部队,常解决关于班级计算机问题，喜欢探讨关于计算机的相关知识，希望更多的人学会使用计算机和大家都能在计算机的世界里找到属于自己的乐趣。
+    </div>
+
+    <div class="panel">
+      动态更新：
+      <br>2026.11.18:修复了电脑重启之后会删除桌面文件的问题。
+    </div>
+
+    <div class="panel">
+      相关链接：
+      <br>
+      <a href="https://space.bilibili.com/3546639279065093" target="_blank" class="link-btn">👉 B站</a> 
+      <a href="https://share.feijipan.com/s/njyCL35l" target="_blank" class="link-btn">👉 网盘资源</a>
+      <a class="link-btn" onclick="switchView('sub')">👉 其他内容</a>
+      <p style="margin-top:10px; margin-bottom:0;">qq:3108179914</p>
+    </div>
+
+    <!-- 底部签名区 -->
+    <div class="footer-sign">
+      © 2026 孤风暗影 · 保留所有权利
+      <br>
+      <span class="footer-stats">
+        本站已运行：<span id="run-time">计算中...</span> | 访问次数：<span id="visit-count">0</span> 次
+      </span>
+    </div>
+  </div>
+
+  <!-- 子页面 -->
+  <div id="subView" class="view">
+    <h1 style="margin-top:0; text-shadow: 0 1px 6px rgba(0,0,0,0.5);">相关内容</h1>
+    
+    <div class="panel" style="max-width: 600px; width: 100%;">
+      <h3>关于我</h3>
+      <p>本人喜欢玩游戏，如暗区突围，我的世界，在电脑技术研究方面已有多年，确切的说是从初一开始的，那时可谓十分猖狂QWQ</p>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. 页面切换逻辑 =================
+    function switchView(target) {
+      document.querySelectorAll('.view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.getElementById(target + 'View').classList.add('active');
+
+      if (target === 'sub') {
+        document.body.classList.add('sub-page');
+      } else {
+        document.body.classList.remove('sub-page');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // ================= 2. 运行时间计算 =================
+    // 【修改这里】设定建站日期（注意：月份从 0 开始）
+    // (2023, 0, 1) 表示 2023年1月1日。(2024, 11, 28) 表示 2024年12月28日。
+    // 请务必填写一个【过去的时间】，如果填了未来的时间，就会显示"尚未建站"
+    const startDate = new Date(2026, 10, 28); 
+
+    function updateRuntime() {
+      const now = new Date();
+      const diff = now - startDate; 
+
+      if (diff < 0) {
+        document.getElementById('run-time').innerText = "尚未建站";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('run-time').innerText = `${days} 天`;
+    }
+    updateRuntime(); 
+
+    // ================= 3. 访问次数统计 =================
+    function updateVisitorCount() {
+      // 【修改这里】更换了存储的名字为 new_site_counts_v2，彻底抛弃旧的 100 次缓存！
+      // 默认初始值设为 0，第一次访问变成 1。
+      let visits = parseInt(localStorage.getItem('new_site_counts_v2')) || 0;
+      
+      const today = new Date().toDateString();
+      const lastVisitDate = localStorage.getItem('last_visit_date_v2');
+      
+      if (lastVisitDate !== today) {
+        visits += 1; 
+        localStorage.setItem('new_site_counts_v2', visits);
+        localStorage.setItem('last_visit_date_v2', today); 
+      }
+      
+      document.getElementById('visit-count').innerText = visits;
+    }
+    
+    updateVisitorCount();
+  </script>
+</body>
+</html>
