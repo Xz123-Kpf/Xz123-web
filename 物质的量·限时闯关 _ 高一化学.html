@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="img-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com; media-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物质的量·限时闯关 | 高一化学</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --ink:#2b2d5c;
+    --ink-soft:#6b6f9e;
+    --line:#e4e7fb;
+    --violet:#7c6cf5;
+    --violet-soft:#efecff;
+    --sky:#38bdf8;
+    --sky-soft:#e6f6fe;
+    --mint:#2fc79a;
+    --mint-soft:#e3f9f1;
+    --rose:#f4657f;
+    --rose-soft:#fee9ed;
+    --amber:#f7b23b;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, #ffffff 0%, rgba(255,255,255,0) 45%),
+      radial-gradient(circle at 88% 92%, #f1e9ff 0%, rgba(241,233,255,0) 50%),
+      linear-gradient(158deg,#eef3ff 0%,#e4f4ff 45%,#eee9ff 100%);
+    min-height:100%;
+    padding:20px 16px 40px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app{width:100%;max-width:980px;margin:0 auto;}
+  .screen{display:none;animation:fadeUp .38s ease both;}
+  .screen.active{display:block;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border-radius:26px;border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 16px 38px rgba(101,105,190,.13);
+    padding:26px;
+  }
+  /* ============ 开始页 ============ */
+  .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .hero-txt{flex:1 1 300px;}
+  .eyebrow{
+    display:inline-block;font-size:13px;letter-spacing:.14em;color:var(--violet);
+    background:var(--violet-soft);border-radius:999px;padding:6px 14px;font-weight:700;
+  }
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.24;margin:14px 0 10px;letter-spacing:.01em;}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#7c6cf5,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{color:var(--ink-soft);font-size:15px;line-height:1.75;}
+  .mascot{width:170px;flex:0 0 170px;filter:drop-shadow(0 14px 20px rgba(108,120,220,.25));animation:floaty 4.2s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-12px) rotate(1.5deg);}}
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px;}
+  .concept{
+    border-radius:20px;padding:16px 16px 14px;border:2px solid var(--line);
+    background:linear-gradient(180deg,#fbfcff,#f6f8ff);
+  }
+  .concept .cname{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .concept .sym{
+    font-size:13px;font-weight:800;color:#fff;background:var(--violet);
+    border-radius:8px;padding:1px 8px;
+  }
+  .concept p{font-size:13.5px;color:var(--ink-soft);line-height:1.62;margin-top:8px;}
+  .concept .unit{color:var(--ink);font-weight:700;}
+  .unit sup,.concept sup,.qtext sup,.opt sup,.fb-exp sup,.formula sup,.fml sup{font-size:.72em;line-height:0;}
+  .concept .fml{
+    margin-top:10px;font-size:14.5px;font-weight:800;color:var(--violet);
+    background:var(--violet-soft);border-radius:10px;padding:6px 10px;display:inline-block;
+  }
+  .rules{margin-top:22px;background:var(--sky-soft);border-radius:18px;padding:16px 18px;}
+  .rules h3{font-size:15px;margin-bottom:8px;}
+  .rules ul{list-style:none;display:grid;gap:7px;}
+  .rules li{font-size:14px;color:#3c5a70;line-height:1.6;padding-left:20px;position:relative;}
+  .rules li::before{content:"";position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--sky);}
+  .btn{
+    border:none;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#8b7cf7,#4cc3f7);
+    border-radius:16px;padding:15px 34px;font-size:17px;
+    box-shadow:0 12px 24px rgba(112,120,240,.32);
+    transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+    min-height:52px;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(112,120,240,.38);}
+  .btn:active{transform:translateY(0) scale(.985);}
+  .btn.ghost{background:#fff;color:var(--violet);border:2px solid #dcd8ff;box-shadow:none;}
+  .center{text-align:center;}
+  .start-row{margin-top:24px;display:flex;justify-content:center;}
+  /* ============ 游戏页 ============ */
+  .hud{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
+    background:#fff;border-radius:20px;padding:12px 16px;
+    box-shadow:0 10px 24px rgba(101,105,190,.1);border:1px solid rgba(255,255,255,.9);
+  }
+  .hud-left{display:flex;align-items:center;gap:10px;min-width:0;}
+  .level-chip{
+    font-size:14px;font-weight:800;color:#fff;border-radius:10px;padding:6px 12px;
+    background:linear-gradient(135deg,#8b7cf7,#5bc7f8);white-space:nowrap;
+  }
+  .progress-txt{font-size:14px;color:var(--ink-soft);font-weight:700;white-space:nowrap;}
+  .hud-right{display:flex;align-items:center;gap:14px;}
+  .stat{text-align:center;min-width:58px;}
+  .stat b{display:block;font-size:19px;line-height:1.2;color:var(--ink);}
+  .stat span{font-size:11.5px;color:var(--ink-soft);letter-spacing:.06em;}
+  .combo{
+    font-size:13px;font-weight:800;color:#fff;padding:5px 11px;border-radius:999px;
+    background:linear-gradient(135deg,#ff9d5c,#f4657f);opacity:0;transform:scale(.6);
+    transition:all .22s ease;white-space:nowrap;
+  }
+  .combo.on{opacity:1;transform:scale(1);}
+  .combo.pop{animation:pop .4s ease;}
+  @keyframes pop{0%{transform:scale(1);}45%{transform:scale(1.28);}100%{transform:scale(1);}}
+  .timer-wrap{margin-top:14px;}
+  .timer-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-soft);font-weight:700;margin-bottom:6px;}
+  .timer-meta .formula{color:var(--violet);background:var(--violet-soft);border-radius:8px;padding:2px 9px;font-size:12.5px;}
+  .timer-track{height:11px;border-radius:999px;background:#eef0fb;overflow:hidden;}
+  .timer-fill{
+    height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#6ee7d7,#4cc3f7,#8b7cf7);
+    transition:width .1s linear,background .3s ease;
+  }
+  .timer-fill.warning{background:linear-gradient(90deg,#ffb27a,#f4657f);animation:blink .6s infinite alternate;}
+  @keyframes blink{from{opacity:1;}to{opacity:.55;}}
+  .qcard{margin-top:16px;padding:24px 24px 22px;}
+  .qtag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;
+    color:var(--sky);background:var(--sky-soft);border-radius:8px;padding:4px 10px;
+  }
+  .qtext{font-size:clamp(18px,2.5vw,23px);line-height:1.62;font-weight:800;margin:14px 0 20px;}
+  .qtext .hl{color:var(--violet);}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .options.two{grid-template-columns:1fr 1fr;}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font-family:inherit;
+    background:#fbfcff;border:2px solid var(--line);border-radius:16px;
+    padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink);
+    min-height:62px;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease;
+  }
+  .opt .key{
+    flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:#eef0fb;color:var(--ink-soft);font-size:14px;font-weight:900;transition:all .14s ease;
+  }
+  .opt:hover:not(.locked){border-color:#c7c0ff;background:#f6f4ff;transform:translateY(-2px);box-shadow:0 8px 16px rgba(124,108,245,.14);}
+  .opt:hover:not(.locked) .key{background:#e2dcff;color:var(--violet);}
+  .opt.locked{cursor:default;}
+  .opt.correct-answer{border-color:var(--mint)!important;background:var(--mint-soft)!important;animation:okPop .34s ease;}
+  .opt.correct-answer .key{background:var(--mint);color:#fff;}
+  .opt.wrong-answer{border-color:var(--rose)!important;background:var(--rose-soft)!important;animation:shake .38s ease;}
+  .opt.wrong-answer .key{background:var(--rose);color:#fff;}
+  @keyframes okPop{0%{transform:scale(1);}50%{transform:scale(1.035);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(3px);}}
+  .feedback{margin-top:16px;border-radius:18px;padding:16px 18px;display:none;animation:fadeUp .26s ease both;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--mint-soft);border:1.5px solid #b6ecd9;}
+  .feedback.no{background:var(--rose-soft);border:1.5px solid #fcd0d9;}
+  .fb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .fb-mark{font-size:19px;font-weight:900;display:inline-flex;align-items:center;}
+  .fb-mark svg{width:23px;height:23px;display:block;}
+  .feedback.ok .fb-mark{color:var(--mint);}
+  .feedback.no .fb-mark{color:var(--rose);}
+  .fb-title{font-size:17px;font-weight:800;}
+  .fb-score{margin-left:auto;font-size:14px;font-weight:900;color:var(--violet);background:#fff;border-radius:999px;padding:4px 12px;}
+  .fb-exp{font-size:14.5px;line-height:1.72;color:#3f4266;margin-top:10px;}
+  .fb-exp b{color:var(--violet);}
+  .fb-foot{margin-top:12px;display:flex;justify-content:flex-end;align-items:center;gap:12px;}
+  .fb-auto{font-size:12.5px;color:var(--ink-soft);}
+  .btn.small{padding:10px 22px;font-size:15px;border-radius:12px;min-height:46px;}
+  /* ============ 结算 ============ */
+  .stars{font-size:40px;letter-spacing:10px;line-height:1;margin:6px 0 4px;color:#e6e8f5;}
+  .stars i{font-style:normal;display:inline-block;transition:all .3s ease;}
+  .stars i.on{color:var(--amber);text-shadow:0 6px 14px rgba(247,178,59,.42);animation:starIn .45s ease both;}
+  @keyframes starIn{from{transform:scale(.3) rotate(-30deg);opacity:0;}to{transform:none;opacity:1;}}
+  .lv-title{font-size:clamp(23px,3.4vw,30px);font-weight:900;margin-top:6px;}
+  .lv-sub{color:var(--ink-soft);font-size:14.5px;margin-top:8px;line-height:1.7;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+  .stat-box{background:linear-gradient(180deg,#fbfcff,#f4f6ff);border:1.5px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;}
+  .stat-box b{display:block;font-size:22px;color:var(--violet);}
+  .stat-box span{font-size:12.5px;color:var(--ink-soft);}
+  .levelbar{margin-top:18px;display:grid;gap:10px;}
+  .lb-item{display:flex;align-items:center;gap:12px;font-size:13.5px;}
+  .lb-name{flex:0 0 108px;font-weight:700;color:#4a4d7a;}
+  .lb-track{display:block;flex:1;height:9px;background:#eef0fb;border-radius:999px;overflow:hidden;}
+  .lb-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6ee7d7,#8b7cf7);width:0;transition:width .7s ease;}
+  .lb-val{flex:0 0 58px;text-align:right;font-weight:800;color:var(--ink-soft);}
+  .actions{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .dots{display:flex;gap:6px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#e3e6f7;display:block;transition:all .25s ease;}
+  .dots i.done{background:var(--mint);}
+  .dots i.now{background:var(--violet);transform:scale(1.25);}
+  @media (max-width:700px){
+    body{padding:14px 12px 30px;}
+    .card{padding:20px;border-radius:22px;}
+    .mascot{width:120px;flex:0 0 120px;}
+    .options{grid-template-columns:1fr;}
+    .hud{padding:10px 12px;gap:10px;}
+    .hud-left{flex:1 1 100%;}
+    .hud-right{flex:1 1 100%;gap:10px;justify-content:space-between;}
+    .dots{margin-left:auto;}
+    .hero{justify-content:center;text-align:center;}
+    .mascot{margin:0 auto;}
+    .stat{min-width:48px;}
+    .stat b{font-size:17px;}
+    .qcard{padding:18px 16px;}
+    .stargrid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(3,1fr);gap:8px;}
+    .lb-name{flex:0 0 82px;font-size:12.5px;}
+    .qtext{font-size:18px;}
+  }
+</style>
+<script type="application/json" id="fx-resource-config" data-fx-resource-runtime="2">{"chatId":"EC0F2114B720380A27AD07FD09D06C28","env":"online","onlineUrl":"https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/document/TeAqVaox4LXGG9RwvVv3sb.html","resourceId":"C2DC6FA8F6171F9D2617B9BEA05CBDAA"}</script><script async src="https://www.feixianglaoshi.com/resource-runtime/v2.js" data-fx-resource-runtime="2"></script></head>
+<body>
+<div class="app">
+
+  <!-- ================= 开始页 ================= -->
+  <section class="screen active" id="screen-intro">
+    <div class="card">
+      <div class="hero">
+        <div class="hero-txt">
+          <span class="eyebrow">高一化学 · 限时竞速</span>
+          <h1>物质的量<br><em>四关限时闯关</em></h1>
+          <p class="sub">四关对应四个核心概念：物质的量、摩尔质量、气体摩尔体积、物质的量浓度。每关 6 题，每题都有倒计时，答得越快、连击越高，得分越多。</p>
+        </div>
+        <img class="mascot" src="https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/7okhZsXXYCJ4WATH5D6uc4.png" alt="化学小烧杯吉祥物">
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept">
+          <div class="cname">物质的量 <span class="sym">n</span></div>
+          <p>表示含有<b>一定数目粒子</b>的集合体的物理量，是国际单位制基本物理量之一。</p>
+          <p>单位：<span class="unit">mol（摩尔）</span></p>
+          <span class="fml">n = N / N<sub>A</sub></span>
+        </div>
+        <div class="concept">
+          <div class="cname">摩尔质量 <span class="sym">M</span></div>
+          <p>单位物质的量的物质所具有的质量；以 g·mol<sup>−1</sup> 为单位时，数值等于相对分子（原子）质量。</p>
+          <p>单位：<span class="unit">g·mol<sup>−1</sup></span></p>
+          <span class="fml">M = m / n</span>
+        </div>
+        <div class="concept">
+          <div class="cname">气体摩尔体积 <span class="sym">V<sub>m</sub></span></div>
+          <p>单位物质的量的气体所占的体积；标准状况（0 ℃、101 kPa）下约为 22.4 L·mol<sup>−1</sup>。</p>
+          <p>单位：<span class="unit">L·mol<sup>−1</sup></span></p>
+          <span class="fml">V = n · V<sub>m</sub></span>
+        </div>
+        <div class="concept">
+          <div class="cname">物质的量浓度 <span class="sym">c</span></div>
+          <p>单位体积<b>溶液</b>中所含溶质的物质的量，V 是溶液体积而不是溶剂体积。</p>
+          <p>单位：<span class="unit">mol·L<sup>−1</sup></span></p>
+          <span class="fml">c = n / V</span>
+        </div>
+      </div>
+
+      <div class="rules">
+        <h3>玩法规则</h3>
+        <ul>
+          <li>按题型分配作答时间：判断题 <b>40 秒</b>、概念选择题 <b>60 秒</b>、计算题 <b>90 秒</b>；超时算答错。</li>
+          <li>答对得 10 分，并按剩余时间加 0～8 分速度奖励。</li>
+          <li>连击 ≥3 得分 ×1.2，≥5 得分 ×1.5，≥8 得分 ×2；答错连击清零。</li>
+          <li>每题作答后立即给出解析，可点「继续」或等待自动进入下一题。</li>
+          <li>每关按正确率评 1～3 星，四关结束统计总分与总星数。</li>
+        </ul>
+      </div>
+
+      <div class="start-row">
+        <button class="btn" id="btnStart">开始挑战</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 游戏页 ================= -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div class="hud-left">
+        <span class="level-chip" id="hudLevel">第一关</span>
+        <span class="progress-txt" id="hudProgress">第 1 / 6 题</span>
+        <span class="dots" id="hudDots"></span>
+      </div>
+      <div class="hud-right">
+        <span class="combo" id="hudCombo">连击 ×1</span>
+        <div class="stat"><b id="hudScore">0</b><span>得分</span></div>
+      </div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-meta">
+        <span id="timerText">剩余 60 秒 · 概念题</span>
+        <span class="formula" id="hudFormula">n = N / N<sub>A</sub></span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+
+    <div class="card qcard">
+      <span class="qtag" id="qTag">单项选择</span>
+      <div class="qtext" id="qText">题目</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback">
+        <div class="fb-top">
+          <span class="fb-mark" id="fbMark"></span>
+          <span class="fb-title" id="fbTitle">太棒了！</span>
+          <span class="fb-score" id="fbScore">+18</span>
+        </div>
+        <div class="fb-exp" id="fbExp"></div>
+        <div class="fb-foot">
+          <span class="fb-auto" id="fbAuto">2.6 秒后自动继续</span>
+          <button class="btn small" id="btnNext">继续 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 关卡结算 ================= -->
+  <section class="screen" id="screen-level">
+    <div class="card center">
+      <div class="stars" id="lvStars"><i>★</i><i>★</i><i>★</i></div>
+      <div class="lv-title" id="lvTitle">第一关 · 通关</div>
+      <p class="lv-sub" id="lvSub">本关正确率 100%</p>
+      <div class="stat-grid">
+        <div class="stat-box"><b id="lvCorrect">6/6</b><span>本关正确</span></div>
+        <div class="stat-box"><b id="lvScore">120</b><span>本关得分</span></div>
+        <div class="stat-box"><b id="lvMaxCombo">5</b><span>最高连击</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnNextLevel">进入下一关</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 最终结算 ================= -->
+  <section class="screen" id="screen-final">
+    <div class="card">
+      <div class="center">
+        <div class="stars" id="finStars"><i>★</i><i>★</i><i>★</i></div>
+        <div class="lv-title" id="finTitle">四关全部完成！</div>
+        <p class="lv-sub" id="finSub">你把四个核心概念都拿下了</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><b id="finScore">0</b><span>总得分</span></div>
+        <div class="stat-box"><b id="finAcc">0%</b><span>总正确率</span></div>
+        <div class="stat-box"><b id="finCombo">0</b><span>最高连击</span></div>
+      </div>
+      <div class="levelbar" id="finBars"></div>
+      <div class="actions">
+        <button class="btn" id="btnRestart">再来一局</button>
+        <button class="btn ghost" id="btnReview">回顾知识点</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ========================================================
+   题库：四关 × 6 题（中等难度，覆盖定义/符号/单位/公式）
+   ======================================================== */
+const LEVELS = [
+  {
+    name: '第一关 · 物质的量',
+    short: '物质的量',
+    formula: 'n = N / N<sub>A</sub>',
+    time: 60,
+    pool: [
+      {type:'choice', q:'物质的量（n）是表示什么的物理量？',
+       opts:['物质所含质量的多少','含有一定数目粒子的集合体','物质所占体积的大小','粒子的种类和性质'], a:1,
+       exp:'物质的量是国际单位制七个基本物理量之一，用来计量<b>含有一定数目粒子的集合体</b>。它与质量、体积、粒子数都不是同一个概念。'},
+      {type:'choice', q:'物质的量的单位是？',
+       opts:['mol','g','g·mol<sup>−1</sup>','L·mol<sup>−1</sup>'], a:0,
+       exp:'物质的量的单位是<b>摩尔（mol）</b>。g 是质量单位，g·mol<sup>−1</sup> 是摩尔质量单位，L·mol<sup>−1</sup> 是气体摩尔体积单位。'},
+      {type:'choice', q:'1 mol 任何粒子的粒子数约为？',
+       opts:['6.02×10²³','6.02×10²²','3.01×10²³','1.20×10²⁴'], a:0,
+       exp:'1 mol 粒子集合体所含的粒子数叫做<b>阿伏加德罗常数 N<sub>A</sub></b>，N<sub>A</sub> ≈ 6.02×10²³ mol<sup>−1</sup>，所以 n = N / N<sub>A</sub>。'},
+      {type:'judge', q:'“摩尔是国际单位制中的一个基本物理量。”这个说法正确吗？',
+       opts:['正确','错误'], a:1,
+       exp:'错误。摩尔是物质的量的<b>单位</b>；物质的量才是基本物理量。答题时要分清“物理量”和“单位”。'},
+      {type:'choice', q:'1 mol H₂O 与 1 mol H₂ 相比，下列一定相等的是？',
+       opts:['质量','分子数','体积','原子数'], a:1,
+       exp:'物质的量相同，所含<b>分子数</b>就相同（都是 N<sub>A</sub> 个）。但两者摩尔质量不同，质量不同；原子数分别是 3 mol 和 2 mol，也不相等。'},
+      {type:'choice', calc:true, q:'0.5 mol CO₂ 中含氧原子的物质的量为？',
+       opts:['0.5 mol','1 mol','2 mol','0.25 mol'], a:1,
+       exp:'每个 CO₂ 分子含 2 个 O 原子，所以 n(O) = 0.5 mol × 2 = <b>1 mol</b>。这类题先看“一个粒子含几个原子”。'},
+      {type:'judge', q:'“1 mol 氢”这种说法是严谨的。',
+       opts:['正确','错误'], a:1,
+       exp:'错误。必须指明粒子种类：1 mol 氢原子（H）还是 1 mol 氢分子（H₂）？含义不明，不能这样表述。'},
+      {type:'choice', q:'阿伏加德罗常数 N<sub>A</sub> 的正确表述是？',
+       opts:['6.02×10²³ mol<sup>−1</sup>','6.02×10²³','6.02×10²² mol<sup>−1</sup>','3.14×10²³ mol<sup>−1</sup>'], a:0,
+       exp:'N<sub>A</sub> ≈ <b>6.02×10²³ mol<sup>−1</sup></b>，单位 mol<sup>−1</sup> 不能丢：它的含义是“每摩尔粒子所含的粒子个数”。'},
+      {type:'choice', calc:true, q:'2 mol NaCl 中含 Na⁺ 的物质的量为？',
+       opts:['1 mol','2 mol','4 mol','0.5 mol'], a:1,
+       exp:'NaCl 由 Na⁺ 和 Cl⁻ 按 1∶1 构成，1 mol NaCl 含 1 mol Na⁺，所以 2 mol NaCl 含 <b>2 mol Na⁺</b>。'},
+      {type:'choice', q:'下列关于“物质的量”的说法，正确的是？',
+       opts:['物质的量就是物质的质量','物质的量就是粒子的数目','它是基本物理量，专用于计量粒子集合体','1 mol 任何物质的质量都相同'], a:2,
+       exp:'物质的量是<b>基本物理量</b>，专用于计量粒子集合体；它不等于质量，也不等于粒子数（粒子数 N = n·N<sub>A</sub>）。'}
+    ]
+  },
+  {
+    name: '第二关 · 摩尔质量',
+    short: '摩尔质量',
+    formula: 'M = m / n',
+    time: 60,
+    pool: [
+      {type:'choice', q:'摩尔质量 M 的单位是？',
+       opts:['g','g·mol<sup>−1</sup>','mol·g<sup>−1</sup>','mol'], a:1,
+       exp:'摩尔质量是单位物质的量的物质所具有的质量，单位 <b>g·mol<sup>−1</sup></b>；g 是质量单位。'},
+      {type:'choice', q:'H₂O 的摩尔质量是？',
+       opts:['18','18 g·mol<sup>−1</sup>','18 g','36 g·mol<sup>−1</sup>'], a:1,
+       exp:'M(H₂O) = 2×1 + 16 = 18，写作 <b>18 g·mol<sup>−1</sup></b>。数值等于相对分子质量，但必须带单位。'},
+      {type:'choice', calc:true, q:'2 mol H₂O 的质量是？',
+       opts:['18 g','36 g','9 g','44 g'], a:1,
+       exp:'m = n·M = 2 mol × 18 g·mol<sup>−1</sup> = <b>36 g</b>。'},
+      {type:'choice', calc:true, q:'18 g H₂O 的物质的量是？',
+       opts:['0.5 mol','1 mol','2 mol','18 mol'], a:1,
+       exp:'n = m / M = 18 g ÷ 18 g·mol<sup>−1</sup> = <b>1 mol</b>。'},
+      {type:'choice', calc:true, q:'0.5 mol CO₂ 的质量是？',
+       opts:['44 g','22 g','11 g','88 g'], a:1,
+       exp:'M(CO₂) = 12 + 16×2 = 44 g·mol<sup>−1</sup>，m = 0.5 × 44 = <b>22 g</b>。'},
+      {type:'choice', calc:true, q:'24 g Mg 的物质的量是？',
+       opts:['0.5 mol','1 mol','2 mol','24 mol'], a:1,
+       exp:'M(Mg) = 24 g·mol<sup>−1</sup>，n = 24 ÷ 24 = <b>1 mol</b>。'},
+      {type:'judge', q:'“以 g·mol<sup>−1</sup> 为单位时，摩尔质量在数值上等于该物质的相对分子（原子）质量。”',
+       opts:['正确','错误'], a:0,
+       exp:'正确。例如 CO₂ 的相对分子质量为 44，则 M(CO₂) = <b>44 g·mol<sup>−1</sup></b>。注意只是数值相同，单位不同。'},
+      {type:'choice', calc:true, q:'1 mol O₂ 中含氧原子的数目为？',
+       opts:['6.02×10²³','1.204×10²⁴','3.01×10²³','2.408×10²⁴'], a:1,
+       exp:'1 mol O₂ 含 2 mol O 原子，数目 = 2 × 6.02×10²³ = <b>1.204×10²⁴</b>。'},
+      {type:'choice', calc:true, q:'16 g O₂ 的物质的量是？',
+       opts:['0.25 mol','0.5 mol','1 mol','2 mol'], a:1,
+       exp:'M(O₂) = 32 g·mol<sup>−1</sup>，n = 16 ÷ 32 = <b>0.5 mol</b>。'},
+      {type:'choice', calc:true, q:'3.01×10²³ 个 H₂O 分子的质量是？',
+       opts:['9 g','18 g','36 g','4.5 g'], a:0,
+       exp:'先求物质的量：n = 3.01×10²³ ÷ 6.02×10²³ = 0.5 mol；再求质量：m = 0.5 × 18 = <b>9 g</b>。两步走：粒子数 → 物质的量 → 质量。'}
+    ]
+  },
+  {
+    name: '第三关 · 气体摩尔体积',
+    short: '气体摩尔体积',
+    formula: 'V = n · V<sub>m</sub>',
+    time: 60,
+    pool: [
+      {type:'choice', q:'标准状况下，气体摩尔体积 Vm 约为？',
+       opts:['22.4 L','22.4 L·mol<sup>−1</sup>','24.5 L·mol<sup>−1</sup>','1 L·mol<sup>−1</sup>'], a:1,
+       exp:'标准状况下 Vm ≈ <b>22.4 L·mol<sup>−1</sup></b>。它是“每摩尔气体”的体积，单位带 mol<sup>−1</sup>。'},
+      {type:'choice', q:'通常所说的“标准状况”指的是？',
+       opts:['0 ℃、101 kPa','25 ℃、101 kPa','0 ℃、202 kPa','20 ℃、100 kPa'], a:0,
+       exp:'标准状况是 <b>0 ℃（273 K）、101 kPa</b>。温度或压强改变，气体摩尔体积就不再是 22.4 L·mol<sup>−1</sup>。'},
+      {type:'choice', calc:true, q:'标准状况下 2 mol O₂ 的体积为？',
+       opts:['11.2 L','22.4 L','44.8 L','89.6 L'], a:2,
+       exp:'V = n·Vm = 2 × 22.4 = <b>44.8 L</b>。'},
+      {type:'choice', calc:true, q:'标准状况下 11.2 L N₂ 的物质的量为？',
+       opts:['0.25 mol','0.5 mol','1 mol','2 mol'], a:1,
+       exp:'n = V / Vm = 11.2 ÷ 22.4 = <b>0.5 mol</b>。'},
+      {type:'judge', q:'“标准状况下，22.4 L 水的物质的量为 1 mol。”',
+       opts:['正确','错误'], a:1,
+       exp:'错误。22.4 L·mol<sup>−1</sup> <b>只适用于气体</b>；标准状况下水是液体，不能用这个数值换算。'},
+      {type:'judge', q:'“同温同压下，物质的量相同的任何气体体积相同。”',
+       opts:['正确','错误'], a:0,
+       exp:'正确。同温同压下气体分子间距离大致相同，体积主要由分子数（物质的量）决定，与气体种类无关。'},
+      {type:'choice', calc:true, q:'标准状况下 44.8 L O₂ 的质量为？',
+       opts:['32 g','64 g','44.8 g','22.4 g'], a:1,
+       exp:'先求物质的量：n = 44.8 ÷ 22.4 = 2 mol；再求质量：m = 2 × 32 = <b>64 g</b>。'},
+      {type:'choice', calc:true, q:'标准状况下 22.4 L CO₂ 中含有的分子数约为？',
+       opts:['6.02×10²³','3.01×10²³','1.204×10²⁴','6.02×10²²'], a:0,
+       exp:'n = 22.4 ÷ 22.4 = 1 mol，分子数 = 1 × N<sub>A</sub> ≈ <b>6.02×10²³</b>。'},
+      {type:'choice', calc:true, q:'标准状况下 0.5 mol H₂ 的体积为？',
+       opts:['5.6 L','11.2 L','22.4 L','44.8 L'], a:1,
+       exp:'V = 0.5 × 22.4 = <b>11.2 L</b>。'},
+      {type:'judge', q:'“任何条件下，1 mol 气体的体积都约为 22.4 L。”',
+       opts:['正确','错误'], a:1,
+       exp:'错误。22.4 L·mol<sup>−1</sup> 只是<b>标准状况</b>下的数值；升温或减压，气体体积都会变大。'},
+      {type:'choice', q:'标准状况下，下列气体中体积最大的是？',
+       opts:['1 mol O₂','1 mol N₂','0.5 mol CO₂','2 mol H₂'], a:3,
+       exp:'同温同压下气体体积与物质的量成正比，<b>2 mol H₂</b> 物质的量最大，体积约 44.8 L。'}
+    ]
+  },
+  {
+    name: '第四关 · 物质的量浓度',
+    short: '物质的量浓度',
+    formula: 'c = n / V(溶液)',
+    time: 60,
+    pool: [
+      {type:'choice', q:'物质的量浓度 c 的单位是？',
+       opts:['mol','mol·L<sup>−1</sup>','L·mol<sup>−1</sup>','g·L<sup>−1</sup>'], a:1,
+       exp:'物质的量浓度单位是 <b>mol·L<sup>−1</sup></b>（也可写作 mol/L），含义是每升溶液中所含溶质的物质的量。'},
+      {type:'choice', calc:true, q:'1 L 溶液中含有 2 mol NaCl，则 c(NaCl) 为？',
+       opts:['0.5 mol·L<sup>−1</sup>','1 mol·L<sup>−1</sup>','2 mol·L<sup>−1</sup>','4 mol·L<sup>−1</sup>'], a:2,
+       exp:'c = n / V = 2 mol ÷ 1 L = <b>2 mol·L<sup>−1</sup></b>。'},
+      {type:'choice', calc:true, q:'0.5 L 溶液中含有 0.25 mol 溶质，c 为？',
+       opts:['0.125 mol·L<sup>−1</sup>','0.25 mol·L<sup>−1</sup>','0.5 mol·L<sup>−1</sup>','2 mol·L<sup>−1</sup>'], a:2,
+       exp:'c = 0.25 ÷ 0.5 = <b>0.5 mol·L<sup>−1</sup></b>。'},
+      {type:'choice', calc:true, q:'100 mL 1 mol·L<sup>−1</sup> NaCl 溶液中含 NaCl 的物质的量为？',
+       opts:['0.01 mol','0.1 mol','1 mol','10 mol'], a:1,
+       exp:'注意体积要换成升：V = 100 mL = 0.100 L，n = c·V = 1 × 0.100 = <b>0.1 mol</b>。'},
+      {type:'choice', calc:true, q:'250 mL 2 mol·L<sup>−1</sup> 硫酸溶液中含 H₂SO₄ 的物质的量为？',
+       opts:['0.25 mol','0.5 mol','1 mol','2 mol'], a:1,
+       exp:'V = 0.250 L，n = 2 × 0.250 = <b>0.5 mol</b>。'},
+      {type:'judge', q:'“c = n/V 中的 V 指的是溶剂的体积。”',
+       opts:['正确','错误'], a:1,
+       exp:'错误。V 是<b>溶液的体积</b>，不是水的体积。溶质溶于水后体积会变化，所以必须用配好后的溶液体积。'},
+      {type:'judge', q:'“从 1 L 1 mol·L<sup>−1</sup> 的 NaCl 溶液中取出 100 mL，取出的溶液浓度变为 0.1 mol·L<sup>−1</sup>。”',
+       opts:['正确','错误'], a:1,
+       exp:'错误。溶液是<b>均一、稳定</b>的，取出任意体积浓度都不变；变小的只是溶质的物质的量（0.1 mol）。'},
+      {type:'judge', q:'“把 1 mol NaCl 溶于 1 L 水中，所得溶液的浓度为 1 mol·L<sup>−1</sup>。”',
+       opts:['正确','错误'], a:1,
+       exp:'错误。溶液的体积略大于 1 L，浓度应<b>小于</b> 1 mol·L<sup>−1</sup>。只有“配成 1 L 溶液”才是 1 mol·L<sup>−1</sup>。'},
+      {type:'choice', calc:true, q:'配制 500 mL 0.1 mol·L<sup>−1</sup> NaCl 溶液，需 NaCl 的物质的量为？',
+       opts:['0.005 mol','0.05 mol','0.5 mol','5 mol'], a:1,
+       exp:'n = c·V = 0.1 × 0.500 = <b>0.05 mol</b>（约 2.9 g）。'},
+      {type:'choice', calc:true, q:'标准状况下 22.4 L HCl 气体溶于水配成 1 L 溶液，c(HCl) 为？',
+       opts:['0.5 mol·L<sup>−1</sup>','1 mol·L<sup>−1</sup>','2 mol·L<sup>−1</sup>','22.4 mol·L<sup>−1</sup>'], a:1,
+       exp:'22.4 L HCl 在标准状况下是 1 mol；配成 1 L 溶液，c = 1 ÷ 1 = <b>1 mol·L<sup>−1</sup></b>。'},
+      {type:'choice', calc:true, q:'40 g NaOH 配成 1 L 溶液，c(NaOH) 为？',
+       opts:['0.5 mol·L<sup>−1</sup>','1 mol·L<sup>−1</sup>','2 mol·L<sup>−1</sup>','4 mol·L<sup>−1</sup>'], a:1,
+       exp:'M(NaOH) = 40 g·mol<sup>−1</sup>，n = 40 ÷ 40 = 1 mol；c = 1 ÷ 1 = <b>1 mol·L<sup>−1</sup></b>。'}
+    ]
+  }
+];
+
+const TYPE_TIME = { judge: 40, choice: 60, calc: 90 };
+function questionTime(q){
+  if(q.type === 'judge') return TYPE_TIME.judge;
+  return q.calc ? TYPE_TIME.calc : TYPE_TIME.choice;
+}
+const PER_LEVEL = 6;
+const BASE_SCORE = 10;
+const MAX_SPEED_BONUS = 8;
+const LEVEL_STARS = [0,0,0,0,0,0,0,0,0,0];
+
+const GamePhase = {
+  INTRO:'intro', PLAYING:'playing', FEEDBACK:'feedback',
+  LEVEL_COMPLETE:'level_complete', COMPLETED:'completed'
+};
+
+const state = {
+  phase: GamePhase.INTRO,
+  levelIndex: 0,
+  qIndex: 0,
+  queue: [],
+  score: 0,
+  combo: 0,
+  maxCombo: 0,
+  correct: 0,
+  wrong: 0,
+  levelCorrect: 0,
+  levelScore: 0,
+  answered: false,
+  timeLeft: 0,
+  totalTime: 0,
+  timerId: null,
+  advanceId: null,
+  levelResults: [],
+  lastGain: 0
+};
+
+/* ---------------- 音效（Web Audio 实时合成） ---------------- */
+let audioCtx = null;
+function ac(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  return audioCtx;
+}
+function tone(freq, wave, dur, delay, vol){
+  const ctx = ac(); if(!ctx) return;
+  const t0 = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = wave || 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.06);
+}
+function sfxCorrect(){ tone(880,'sine',0.28,0,0.07); tone(1320,'sine',0.18,0.09,0.04); }
+function sfxWrong(){ tone(220,'square',0.38,0,0.05); tone(160,'square',0.3,0.14,0.04); }
+function sfxCombo(){ tone(784,'sine',0.16,0,0.06); tone(1046,'sine',0.2,0.11,0.05); }
+function sfxLevel(){ [523,659,784,1046].forEach((f,i)=>tone(f,'sine',0.26,i*0.11,0.06)); }
+
+/* ---------------- 工具 ---------------- */
+const $ = id => document.getElementById(id);
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el = $(id); if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function starsFor(acc){
+  if(acc >= 90) return 3;
+  if(acc >= 70) return 2;
+  if(acc >= 50) return 1;
+  return 0;
+}
+const PRAISE = ['太棒了！','完全正确！','真厉害！','继续保持！','非常好！','思路清楚！','稳！'];
+const CONSOLE_MSG = ['再想想哦～','差一点点！','不要灰心！','换个思路试试～','这题容易踩坑，记住它'];
+
+/* ---------------- 状态更新（单入口） ---------------- */
+function updateState(action, payload){
+  payload = payload || {};
+  switch(action){
+    case 'START':
+      state.phase = GamePhase.PLAYING;
+      state.levelIndex = 0; state.score = 0; state.combo = 0; state.maxCombo = 0;
+      state.correct = 0; state.wrong = 0; state.levelResults = [];
+      startLevel();
+      break;
+    case 'ANSWER': {
+      const correct = payload.correct;
+      const remain = state.timeLeft;
+      if(correct){
+        state.combo += 1;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.correct += 1; state.levelCorrect += 1;
+        const mult = state.combo >= 8 ? 2 : state.combo >= 5 ? 1.5 : state.combo >= 3 ? 1.2 : 1;
+        const speed = Math.round((remain / state.totalTime) * MAX_SPEED_BONUS);
+        state.lastGain = Math.round((BASE_SCORE + speed) * mult);
+        state.score += state.lastGain;
+        state.levelScore += state.lastGain;
+      }else{
+        state.combo = 0;
+        state.wrong += 1;
+        state.lastGain = 0;
+      }
+      state.phase = GamePhase.FEEDBACK;
+      break;
+    }
+    case 'NEXT_QUESTION':
+      state.qIndex += 1;
+      if(state.qIndex >= state.queue.length){ finishLevel(); }
+      else { state.phase = GamePhase.PLAYING; loadQuestion(); }
+      break;
+    case 'NEXT_LEVEL':
+      state.levelIndex += 1;
+      if(state.levelIndex >= LEVELS.length){ finishGame(); }
+      else { state.phase = GamePhase.PLAYING; startLevel(); }
+      break;
+    case 'RESTART':
+      stopTimer(); clearAdvance();
+      state.phase = GamePhase.INTRO;
+      state.score = 0; state.combo = 0; state.maxCombo = 0;
+      state.correct = 0; state.wrong = 0; state.levelResults = [];
+      state.levelIndex = 0; state.qIndex = 0; state.queue = [];
+      $('hudScore').textContent = '0';
+      showScreen('screen-intro');
+      break;
+  }
+  renderUI();
+}
+
+/* ---------------- 渲染 ---------------- */
+function renderUI(){
+  if(state.phase === GamePhase.PLAYING || state.phase === GamePhase.FEEDBACK){
+    const lv = LEVELS[state.levelIndex];
+    $('hudLevel').textContent = lv.name.split(' · ')[0];
+    $('hudProgress').textContent = '第 ' + (state.qIndex+1) + ' / ' + state.queue.length + ' 题';
+    $('hudScore').textContent = state.score;
+    $('hudFormula').innerHTML = lv.formula;
+
+    const dots = $('hudDots'); dots.innerHTML = '';
+    for(let i=0;i<state.queue.length;i++){
+      const d = document.createElement('i');
+      if(i < state.qIndex) d.className = 'done';
+      else if(i === state.qIndex) d.className = 'now';
+      dots.appendChild(d);
+    }
+
+    const cb = $('hudCombo');
+    if(state.combo >= 2){
+      const mult = state.combo >= 8 ? '2' : state.combo >= 5 ? '1.5' : state.combo >= 3 ? '1.2' : '1';
+      cb.textContent = '连击 ' + state.combo + ' · ×' + mult;
+      cb.classList.add('on');
+    }else{
+      cb.classList.remove('on');
+    }
+  }
+}
+
+function startLevel(){
+  const lv = LEVELS[state.levelIndex];
+  state.queue = shuffle(lv.pool).slice(0, PER_LEVEL);
+  state.qIndex = 0;
+  state.levelCorrect = 0;
+  state.levelScore = 0;
+  state.combo = 0;
+  state.phase = GamePhase.PLAYING;
+  showScreen('screen-game');
+  loadQuestion();
+  renderUI();
+}
+
+function loadQuestion(){
+  const lv = LEVELS[state.levelIndex];
+  const q = state.queue[state.qIndex];
+  state.answered = false;
+  state.totalTime = questionTime(q);
+  state.timeLeft = state.totalTime;
+
+  $('qTag').textContent = q.type === 'judge' ? '判断正误' : '单项选择';
+  $('qText').innerHTML = q.q;
+
+  const box = $('options');
+  box.innerHTML = '';
+  box.className = 'options' + (q.type === 'judge' ? ' two' : '');
+  q.opts.forEach((text, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.dataset.index = i;
+    const key = document.createElement('span');
+    key.className = 'key';
+    key.textContent = q.type === 'judge' ? (i === 0 ? '√' : '×') : String.fromCharCode(65+i);
+    const label = document.createElement('span');
+    label.innerHTML = text;
+    btn.appendChild(key); btn.appendChild(label);
+    btn.addEventListener('click', () => onAnswer(i));
+    box.appendChild(btn);
+  });
+
+  const fb = $('feedback');
+  fb.className = 'feedback';
+  fb.classList.remove('show');
+  $('fbAuto').textContent = '2.6 秒后自动继续';
+
+  renderUI();
+  startTimer();
+}
+
+function updateTimerUI(){
+  const pct = Math.max(0, Math.min(1, state.timeLeft / state.totalTime));
+  const fill = $('timerFill');
+  fill.style.width = (pct * 100) + '%';
+  fill.classList.toggle('warning', state.timeLeft <= 8);
+  $('timerText').textContent = '剩余 ' + Math.ceil(Math.max(0, state.timeLeft)) + ' 秒 · ' + (state.totalTime >= 90 ? '计算题' : state.totalTime <= 40 ? '判断题' : '概念题');
+}
+
+function startTimer(){
+  stopTimer();
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    if(state.phase !== GamePhase.PLAYING || state.answered) return;
+    state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+    updateTimerUI();
+    if(state.timeLeft <= 0){
+      stopTimer();
+      onTimeout();
+    }
+  }, 100);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+}
+function clearAdvance(){
+  if(state.advanceId){ clearTimeout(state.advanceId); state.advanceId = null; }
+}
+
+/* ---------------- 作答 ---------------- */
+function onAnswer(index){
+  if(state.phase !== GamePhase.PLAYING || state.answered) return;
+  state.answered = true;
+  stopTimer();
+  const q = state.queue[state.qIndex];
+  const correct = index === q.a;
+  const btns = Array.from(document.querySelectorAll('#options .opt'));
+  btns.forEach(b => b.classList.add('locked'));
+
+  btns[index].classList.add(correct ? 'correct-answer' : 'wrong-answer');
+  if(!correct){ btns[q.a].classList.add('correct-answer'); }
+
+  const prevCombo = state.combo;
+  updateState('ANSWER', {correct:correct, index:index});
+  if(correct){
+    sfxCorrect();
+    if(state.combo >= 3) sfxCombo();
+  }else{
+    sfxWrong();
+  }
+  showFeedback(correct, q);
+  scheduleAdvance();
+}
+
+function onTimeout(){
+  if(state.phase !== GamePhase.PLAYING || state.answered) return;
+  state.answered = true;
+  const q = state.queue[state.qIndex];
+  const btns = Array.from(document.querySelectorAll('#options .opt'));
+  btns.forEach(b => { b.classList.add('locked'); b.classList.add('wrong-answer'); });
+  btns[q.a].classList.remove('wrong-answer');
+  btns[q.a].classList.add('correct-answer');
+  sfxWrong();
+  updateState('ANSWER', {correct:false, index:-1});
+  showFeedback(false, q, true);
+  scheduleAdvance();
+}
+
+function showFeedback(correct, q, timeout){
+  const mult = correct ? (state.combo >= 8 ? 2 : state.combo >= 5 ? 1.5 : state.combo >= 3 ? 1.2 : 1) : 1;
+  const fb = $('feedback');
+  fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
+  $('fbMark').innerHTML = correct
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="#2fc79a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.2l5 5L20 6.5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="#f4657f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  $('fbTitle').textContent = correct
+    ? PRAISE[Math.floor(Math.random()*PRAISE.length)]
+    : (timeout ? '时间到！' : CONSOLE_MSG[Math.floor(Math.random()*CONSOLE_MSG.length)]);
+  $('fbScore').textContent = correct
+    ? '+' + state.lastGain + ' 分' + (mult > 1 ? '（连击 ×' + mult + '）' : '')
+    : '连击清零';
+  $('fbScore').style.color = correct ? 'var(--violet)' : 'var(--rose)';
+  $('fbExp').innerHTML = ('正确答案：<b>' + q.opts[q.a] + '</b><br>') + q.exp;
+
+  const cbo = $('hudCombo');
+  if(correct && state.combo >= 3){
+    cbo.classList.remove('pop'); void cbo.offsetWidth; cbo.classList.add('pop');
+  }
+  renderUI();
+}
+
+function scheduleAdvance(){
+  clearAdvance();
+  let left = 2.6;
+  const autoEl = $('fbAuto');
+  autoEl.textContent = left.toFixed(1) + ' 秒后自动继续';
+  const tick = setInterval(() => {
+    left -= 0.1;
+    if(left <= 0){ clearInterval(tick); }
+    else autoEl.textContent = left.toFixed(1) + ' 秒后自动继续';
+  }, 100);
+  state.advanceId = setTimeout(() => {
+    clearInterval(tick);
+    goNext();
+  }, 2600);
+}
+
+function goNext(){
+  if(state.phase !== GamePhase.FEEDBACK) return;
+  clearAdvance();
+  updateState('NEXT_QUESTION', {});
+}
+
+/* ---------------- 关卡 / 全局结算 ---------------- */
+function finishLevel(){
+  stopTimer(); clearAdvance();
+  state.phase = GamePhase.LEVEL_COMPLETE;
+  const acc = state.queue.length ? Math.round(state.levelCorrect / state.queue.length * 100) : 0;
+  const stars = starsFor(acc);
+  state.levelResults.push({
+    name: LEVELS[state.levelIndex].short,
+    correct: state.levelCorrect,
+    total: state.queue.length,
+    score: state.levelScore,
+    stars: stars,
+    acc: acc
+  });
+
+  $('lvTitle').textContent = LEVELS[state.levelIndex].name + ' 通关';
+  $('lvSub').textContent = '本关正确率 ' + acc + '%' + (stars === 3 ? '，满星表现！' : stars === 2 ? '，再快一点就更棒了。' : '，看清单位与条件再作答。');
+  $('lvCorrect').textContent = state.levelCorrect + '/' + state.queue.length;
+  $('lvScore').textContent = state.levelScore;
+  $('lvMaxCombo').textContent = state.maxCombo;
+
+  const starEls = $('lvStars').children;
+  for(let i=0;i<3;i++){
+    starEls[i].classList.remove('on');
+    starEls[i].style.animationDelay = (i*0.16) + 's';
+    if(i < stars) starEls[i].classList.add('on');
+  }
+
+  $('btnNextLevel').textContent = (state.levelIndex + 1 >= LEVELS.length) ? '查看总成绩' : '进入下一关';
+  sfxLevel();
+  showScreen('screen-level');
+}
+
+function finishGame(){
+  state.phase = GamePhase.COMPLETED;
+  const total = state.correct + state.wrong;
+  const acc = total ? Math.round(state.correct / total * 100) : 0;
+  const stars = starsFor(acc);
+
+  $('finScore').textContent = state.score;
+  $('finAcc').textContent = acc + '%';
+  $('finCombo').textContent = state.maxCombo;
+  $('finTitle').textContent = stars === 3 ? '四关全清，满星通关！' : stars === 2 ? '四关完成，表现不错！' : '四关完成，继续加油！';
+  $('finSub').textContent = '答对 ' + state.correct + ' 题，答错 ' + state.wrong + ' 题。下面看看每一关的掌握情况：';
+
+  const starEls = $('finStars').children;
+  for(let i=0;i<3;i++){
+    starEls[i].classList.remove('on');
+    starEls[i].style.animationDelay = (i*0.16) + 's';
+    if(i < stars) starEls[i].classList.add('on');
+  }
+
+  const bars = $('finBars');
+  bars.innerHTML = '';
+  state.levelResults.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'lb-item';
+    row.innerHTML = '<span class="lb-name">' + r.name + '</span>'
+      + '<span class="lb-track"><span class="lb-fill"></span></span>'
+      + '<span class="lb-val">' + r.acc + '%</span>';
+    bars.appendChild(row);
+    setTimeout(() => { row.querySelector('.lb-fill').style.width = r.acc + '%'; }, 120);
+  });
+
+  sfxLevel();
+  showScreen('screen-final');
+}
+
+/* ---------------- 事件绑定 ---------------- */
+$('btnStart').addEventListener('click', () => updateState('START', {}));
+$('btnNext').addEventListener('click', () => { if(state.phase === GamePhase.FEEDBACK) goNext(); });
+$('btnNextLevel').addEventListener('click', () => updateState('NEXT_LEVEL', {}));
+$('btnRestart').addEventListener('click', () => updateState('RESTART', {}));
+$('btnReview').addEventListener('click', () => { updateState('RESTART', {}); });
+
+document.addEventListener('keydown', (e) => {
+  if(state.phase === GamePhase.PLAYING && !state.answered){
+    const q = state.queue[state.qIndex];
+    if(!q) return;
+    const n = parseInt(e.key, 10);
+    if(n >= 1 && n <= q.opts.length) onAnswer(n - 1);
+  }else if(state.phase === GamePhase.FEEDBACK && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    goNext();
+  }
+});
+
+/* 初始化倒计时显示 */
+updateTimerUI();
+</script>
+</body>
+</html>
